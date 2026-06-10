@@ -1,11 +1,10 @@
 # 📊 Analyser les ventes d’une PME
 
-![Status](https://img.shields.io/badge/status-WIP%20%2F%20Prototype-orange)
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
 ![SQLite](https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite)
 ![Docker](https://img.shields.io/badge/Docker%20Compose-2-2496ED?logo=docker)
 
-Formation Data Engineer (Wild code school & Simplon)
+Formation Data Engineer (Wild Code School & Simplon)
 
 ## Stack
 
@@ -97,6 +96,7 @@ docker exec -it sqlite_service sqlite3 /data/database.db
 
 -- Voir les produits
 SELECT * FROM product;
+[...]
 ```
 
 ---
