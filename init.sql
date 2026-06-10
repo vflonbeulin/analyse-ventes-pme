@@ -1,0 +1,23 @@
+CREATE TABLE  IF NOT EXISTS store (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    city TEXT NOT NULL,
+    number_employees INTEGER NOT NULL
+);
+
+CREATE TABLE  IF NOT EXISTS product (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_name TEXT NOT NULL,
+    ref TEXT NOT NULL,
+    price REAL NOT NULL,
+    stock INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sale (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    date_sale DATETIME DEFAULT CURRENT_TIMESTAMP,
+    quantity INTEGER NOT NULL,
+    store_id INTEGER,
+    product_ref TEXT,
+    CONSTRAINT fk_product FOREIGN KEY (product_ref) REFERENCES product(ref),
+    CONSTRAINT fk_store FOREIGN KEY (store_id) REFERENCES store(id)
+);

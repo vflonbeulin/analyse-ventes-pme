@@ -1,0 +1,29 @@
+services:
+
+  sqlite:
+    image: nouchka/sqlite3:latest
+    container_name: sqlite_service
+    volumes:
+      - sqlite_data:/data
+      - ./init.sql:/init.sql 
+    stdin_open: true
+    tty: true
+    entrypoint: sh
+    command: -c "sqlite3 /data/database.db < /init.sql && tail -f /dev/null"
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: python_app
+    volumes:
+      - sqlite_data:/data
+    depends_on:
+      - sqlite
+    env_file:
+    - .env
+
+volumes:
+  sqlite_data:
+    driver: local
